@@ -1,6 +1,6 @@
 'use strict';
 (async function(){
- const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":57580552,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+ const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":59690632,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
  const el=id=>document.getElementById(id);
  const bar=el('progress');
  function stop(title,hint,retry=false){
@@ -16,17 +16,44 @@
    addEventListener('hashchange',()=>location.reload(),{once:true});
    return;
  }
- if(!globalThis.crypto?.subtle || !globalThis.Engine || Engine.getMissingFeatures({threads:false}).length){
+ const mobileVersions=["4a876266f6323d26","bf94bc21c94a08fa","b423ad62206c1d1c","7905fbd60884cb87","48f4dcee556b4fd0"]
+ const query=new URLSearchParams(location.search)
+ const mobile=query.get('phone')==='1'||(query.get('phone')!=='0'&&(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)))
+ if(!globalThis.crypto?.subtle || (!mobile&&(!globalThis.Engine || Engine.getMissingFeatures({threads:false}).length))){
    stop('Browser support needed','Open the full link in a current version of Safari, Edge or Chrome with WebGL 2 enabled.',true);return;
  }
  try{
    const bytes=Uint8Array.from(atob(fragment.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0));
    const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
    bytes.fill(0);
+   if(mobile){
+     el('title').textContent='Loading the phone table'
+     el('hint').textContent='Tap the table to launch. Hold either side to flip.'
+     const asset=async(id,type)=>{
+       const r=await fetch('mobile'+id+'.bin?v='+mobileVersions[id],{credentials:'omit',referrerPolicy:'no-referrer'})
+       if(!r.ok)throw Error('Missing file')
+       const data=new Uint8Array(await r.arrayBuffer())
+       const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:new TextEncoder().encode('arcade-mobile-'+id)},key,data.subarray(12))
+       return new Blob([plain],{type})
+     }
+     bar.value=14
+     const program=await asset(4,'text/javascript')
+     bar.value=70
+     window.phoneAsset=asset
+     window.phoneTheme=''
+     try{window.phoneTheme=URL.createObjectURL(await asset(0,'audio/mpeg'))}catch{/* Keep the table playable offline after the initial fetch. */}
+     bar.value=98
+     const tag=document.createElement('script')
+     tag.src=URL.createObjectURL(program)
+     tag.onload=()=>URL.revokeObjectURL(tag.src)
+     tag.onerror=()=>stop('Could not open table','Please retry in Safari.',true)
+     document.head.appendChild(tag)
+     return
+   }
    const length=config.fileSizes['index.pck']+28;
    const engine=new Engine(config);
    const load=async()=>{
-     const response=await fetch('table.bin?v=fb2402cca5c52e3a',{credentials:'omit',referrerPolicy:'no-referrer'});
+     const response=await fetch('table.bin?v=5d63b98f0e8c493f',{credentials:'omit',referrerPolicy:'no-referrer'});
      if(!response.ok)throw Error('Download failed');
      let sealed;
      if(response.body?.getReader){

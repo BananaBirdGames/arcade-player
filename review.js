@@ -10,7 +10,7 @@
    const bytes=Uint8Array.from(atob(fragment.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0));
    const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
    bytes.fill(0);
-   const response=await fetch('review.bin?v=9f151b37c59b36aa',{credentials:'omit',referrerPolicy:'no-referrer'});
+   const response=await fetch('review.bin?v=c33c22f717b469ab',{credentials:'omit',referrerPolicy:'no-referrer'});
    if(!response.ok)throw Error();
    const sealed=new Uint8Array(await response.arrayBuffer());
    const buffer=await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.subarray(0,12),additionalData:new TextEncoder().encode('table-design-review-v1')},key,sealed.subarray(12));
