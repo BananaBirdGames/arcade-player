@@ -1,6 +1,6 @@
 'use strict';
 (async function(){
- const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":59690632,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+ const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":59688920,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
  const el=id=>document.getElementById(id);
  const bar=el('progress');
  function stop(title,hint,retry=false){
@@ -16,7 +16,7 @@
    addEventListener('hashchange',()=>location.reload(),{once:true});
    return;
  }
- const mobileVersions=["4a876266f6323d26","bf94bc21c94a08fa","b423ad62206c1d1c","7905fbd60884cb87","48f4dcee556b4fd0"]
+ const mobileVersions=["b7df257919cef682","4a281913b48f526d","3f03291facbc6b89","46835bde6688a01a","2aae332047170db8"]
  const query=new URLSearchParams(location.search)
  const mobile=query.get('phone')==='1'||(query.get('phone')!=='0'&&(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)))
  if(!globalThis.crypto?.subtle || (!mobile&&(!globalThis.Engine || Engine.getMissingFeatures({threads:false}).length))){
@@ -29,8 +29,8 @@
    if(mobile){
      el('title').textContent='Loading the phone table'
      el('hint').textContent='Tap the table to launch. Hold either side to flip.'
-     const asset=async(id,type)=>{
-       const r=await fetch('mobile'+id+'.bin?v='+mobileVersions[id],{credentials:'omit',referrerPolicy:'no-referrer'})
+     const asset=async(id,type,signal)=>{
+       const r=await fetch('mobile'+id+'.bin?v='+mobileVersions[id],{credentials:'omit',referrerPolicy:'no-referrer',signal})
        if(!r.ok)throw Error('Missing file')
        const data=new Uint8Array(await r.arrayBuffer())
        const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:new TextEncoder().encode('arcade-mobile-'+id)},key,data.subarray(12))
@@ -53,7 +53,7 @@
    const length=config.fileSizes['index.pck']+28;
    const engine=new Engine(config);
    const load=async()=>{
-     const response=await fetch('table.bin?v=5d63b98f0e8c493f',{credentials:'omit',referrerPolicy:'no-referrer'});
+     const response=await fetch('table.bin?v=dbe35524de1a943c',{credentials:'omit',referrerPolicy:'no-referrer'});
      if(!response.ok)throw Error('Download failed');
      let sealed;
      if(response.body?.getReader){
