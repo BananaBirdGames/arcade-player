@@ -1,6 +1,6 @@
 'use strict';
 (async function(){
- const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":89911556,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+ const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":89903444,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
  const el=id=>document.getElementById(id);
  const bar=el('progress');
  function stop(title,hint,retry=false){
@@ -16,7 +16,7 @@
    addEventListener('hashchange',()=>location.reload(),{once:true});
    return;
  }
- const mobileVersions=["cdceb062e1a231f1","1544f2133884b929","f08f07e98d202d23","3450ef8ff2815696","70d02ed9d9f5e8fe"]
+ const mobileVersions=["0ef0aaca2393e4bd","244ddcf3edddbcab","75572f29b5cb142b","2dd450198a4d6431","eafed695cc91461a"]
  const query=new URLSearchParams(location.search)
  const mobile=query.get('phone')==='1'||(query.get('phone')!=='0'&&(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)))
  if(!globalThis.crypto?.subtle || (!mobile&&(!globalThis.Engine || Engine.getMissingFeatures({threads:false}).length))){
@@ -53,7 +53,7 @@
    const length=config.fileSizes['index.pck']+28;
    const engine=new Engine(config);
    const load=async()=>{
-     const response=await fetch('table.bin?v=74f9bb6e127c081a',{credentials:'omit',referrerPolicy:'no-referrer'});
+     const response=await fetch('table.bin?v=42d161793a5a1e94',{credentials:'omit',referrerPolicy:'no-referrer'});
      if(!response.ok)throw Error('Download failed');
      let sealed;
      if(response.body?.getReader){
