@@ -10,7 +10,7 @@
    const bytes=Uint8Array.from(atob(fragment.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0));
    const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
    bytes.fill(0);
-   const response=await fetch('review5.bin?v=f92a114142c07d9b',{credentials:'omit',referrerPolicy:'no-referrer'});
+   const response=await fetch('review5.bin?v=b3f4d9f8bfdb6167',{credentials:'omit',referrerPolicy:'no-referrer'});
    if(!response.ok)throw Error();
    const sealed=new Uint8Array(await response.arrayBuffer());
    const buffer=await crypto.subtle.decrypt({name:'AES-GCM',iv:sealed.subarray(0,12),additionalData:new TextEncoder().encode('table-design-review-v5')},key,sealed.subarray(12));
@@ -18,7 +18,7 @@
    // Direct layout avoids the device-pixel scaling issue in sandboxed frames.
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),
      n=>n.toString(16).padStart(2,'0')).join('');
-   if(digest!=='31202bcbebcc14e112f7be4ed6f66c1ab612b10b1aca01816716e20296dcdf29')throw Error();
+   if(digest!=='520708404c86d546f066526ee815d5d9a9f8c62d55bc0eecade4d75cb7ff5fe7')throw Error();
    const page=new DOMParser().parseFromString(new TextDecoder().decode(buffer),'text/html');
    const code=page.querySelector('script').textContent;
    document.querySelector('style').replaceWith(page.querySelector('style'));
