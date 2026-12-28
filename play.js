@@ -16,7 +16,7 @@
    addEventListener('hashchange',()=>location.reload(),{once:true});
    return;
  }
- const mobileVersions=["12263ccc8409333b","40bf56d087422287","9f7260458a079d84","58fa4ecedbd9dd83","95e672bc748db0c8"]
+ const mobileVersions=["338731e79685aec6","5d40fc63f9f270ec","99e7b2aaed663dde","055fde7c4297bc3c","dfc41ea38955a652"]
  const query=new URLSearchParams(location.search)
  const mobile=query.get('phone')==='1'||(query.get('phone')!=='0'&&(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)))
  if(!globalThis.crypto?.subtle || (!mobile&&(!globalThis.Engine || Engine.getMissingFeatures({threads:false}).length))){
