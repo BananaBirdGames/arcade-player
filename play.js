@@ -16,7 +16,7 @@
    addEventListener('hashchange',()=>location.reload(),{once:true});
    return;
  }
- const mobileVersions=["72d30b8a538a48d4","740600744823c599","8d00a479f52dea45","f281090e584de6b3","79c33cb70423e092"]
+ const mobileVersions=["279cf165a6272cd3","0c74a140edc7f741","cc22b787941cdd9a","475c423c2376f10f","e4ed87a43f1fd161"]
  const query=new URLSearchParams(location.search)
  const mobile=query.get('phone')==='1'||(query.get('phone')!=='0'&&(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)))
  if(!globalThis.crypto?.subtle || (!mobile&&(!globalThis.Engine || Engine.getMissingFeatures({threads:false}).length))){
@@ -41,7 +41,10 @@
      bar.value=70
      window.phoneAsset=asset
      window.phoneTheme=''
-     try{window.phoneTheme=URL.createObjectURL(await asset(0,'audio/mpeg'))}catch{/* Keep the table playable offline after the initial fetch. */}
+     try{
+       window.phoneThemeFile=await asset(0,'audio/mpeg')
+       window.phoneTheme=URL.createObjectURL(window.phoneThemeFile)
+     }catch{/* Keep the table playable offline after the initial fetch. */}
      bar.value=98
      const tag=document.createElement('script')
      tag.src=URL.createObjectURL(program)
