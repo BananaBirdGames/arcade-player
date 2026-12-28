@@ -16,7 +16,7 @@
    addEventListener('hashchange',()=>location.reload(),{once:true});
    return;
  }
- const mobileVersions=["1a9305efd8f91ff7","ec0d933f2615ea8f","7db8a2ecb4507f80","ee637e59531b5334","3aa7c5fd1318e6a6"]
+ const mobileVersions=["3179b162e6407451","120e6f26dbcd78d1","31773dcf4293456a","29aac68f4d0f88d2","fbc40a9dd3823215"]
  const query=new URLSearchParams(location.search)
  const mobile=query.get('phone')==='1'||(query.get('phone')!=='0'&&(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)))
  if(!globalThis.crypto?.subtle || (!mobile&&(!globalThis.Engine || Engine.getMissingFeatures({threads:false}).length))){
@@ -28,7 +28,7 @@
    bytes.fill(0);
    if(mobile){
      el('title').textContent='Loading the phone table'
-     el('hint').textContent='Tap the table to launch. Hold either side to flip.'
+     el('hint').textContent='Hold the yellow button, then release. Touch either side to flip.'
      const asset=async(id,type,signal)=>{
        const r=await fetch('mobile'+id+'.bin?v='+mobileVersions[id],{credentials:'omit',referrerPolicy:'no-referrer',signal})
        if(!r.ok)throw Error('Missing file')
@@ -73,7 +73,7 @@
    };
    await Promise.all([engine.init('index'),load()]);
    el('title').textContent='Starting the game';
-   el('hint').textContent='The first start can take a minute. Hold Launch and release in the green band.';
+   el('hint').textContent='The first start can take a minute. Hold to pull back the plunger, then release.';
    bar.value=96;
    await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
    await engine.start({args:['--main-pack','index.pck']});
