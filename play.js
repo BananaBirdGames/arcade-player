@@ -10,21 +10,29 @@
    el('retry').hidden=!retry;
    el('retry').onclick=()=>location.reload();
  }
- const fragment=location.hash.slice(1);
+ // The mobile invitation carries only the phone key. It always selects
+ // the phone client, even if opened in a desktop browser.
+ const invited=location.hash.startsWith('#m.')
+ const fragment=location.hash.slice(invited?3:1);
  if(!/^[A-Za-z0-9_-]{43}$/.test(fragment)){
    stop('Private preview','Open the complete play link, including the part after the # sign.');
    addEventListener('hashchange',()=>location.reload(),{once:true});
    return;
  }
- const mobileVersions=["9661ee0bf6b4d6c2","9d573b7efc9294c5","95a462f8b7e7b8f3","756efed81b801e4e","c062a18c08657b10"]
+ const mobileVersions=["3cfc76bf0c8fd684","e69d9daef603c129","be06279ead1acfb1","ffa53e218610ae72","425b95d64d10ba88"]
  const query=new URLSearchParams(location.search)
- const mobile=query.get('phone')==='1'||(query.get('phone')!=='0'&&(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)))
+ const mobile=invited||query.get('phone')==='1'||(query.get('phone')!=='0'&&(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)))
  if(!globalThis.crypto?.subtle || (!mobile&&(!globalThis.Engine || Engine.getMissingFeatures({threads:false}).length))){
    stop('Browser support needed','Open the full link in a current version of Safari, Edge or Chrome with WebGL 2 enabled.',true);return;
  }
  try{
    const bytes=Uint8Array.from(atob(fragment.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0));
-   const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+   const key=mobile&&!invited
+     ?await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(32),
+       info:new TextEncoder().encode('arcade/mobile/friends/1')},
+       await crypto.subtle.importKey('raw',bytes,'HKDF',false,['deriveKey']),
+       {name:'AES-GCM',length:256},false,['decrypt'])
+     :await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
    bytes.fill(0);
    if(mobile){
      el('title').textContent='Loading the phone table'
