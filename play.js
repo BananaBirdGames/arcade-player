@@ -9,8 +9,8 @@
    el('retry').hidden=!retry
    el('retry').onclick=()=>location.reload()
  }
- const mobileVersions=["7e12d42692fc2d37","324945610e3e6917","4ee342afface2dad","46bf4c41627685e8","40a0cd29b30a4d9f"]
- const audience='arcade/mobile/08721522dd4544d1ee8a933b965319b0'
+ const mobileVersions=["5911b87e702335f3","b381d20f4b7da1cd","6500eea25c55abae","ec964b202f77046f","8589870dbf5f8137"]
+ const audience='arcade/mobile/8e28c083b4ac87b3c941c037b3da103a'
  const gate='https://pinball-invites-cc48.brainydrum2048.chatgpt.site'
  const invited=location.hash.startsWith('#g.')
  const fragment=location.hash.slice(invited?3:1)
