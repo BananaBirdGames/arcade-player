@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#071421">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Circuit Lab · A2 &amp; D</title>
+<style>
+*{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+body,html{height:100%;overflow:hidden;overscroll-behavior:none;background:#071421;color:#edf6ff;font:16px system-ui,sans-serif}
+main{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+canvas{display:block;outline:none;position:absolute;inset:0;width:100%;height:100%}
+section{position:absolute;inset:0;background:#071421;display:grid;place-content:center;text-align:center;gap:15px;padding:22px}
+section[hidden],button[hidden]{display:none}
+h1{font-size:32px;letter-spacing:-1px}b{color:#4ce1c0;letter-spacing:.13em;font-size:13px}p{color:#abc3d7;max-width:320px;min-height:50px;line-height:1.5}
+button{background:#4ce1c0;border:0;padding:14px;color:#071421;border-radius:12px;font:700 17px system-ui}
+</style>
+</head>
+<body><main>
+<canvas id="canvas" tabindex="0" aria-label="Pinball table"></canvas>
+<section role="status"><b>THUNDER CIRCUIT</b><h1>Table lab</h1><p>Preparing your private playtest…</p><button hidden>Try again</button></section>
+</main>
+<script src="engine.js?v=5182561cacdef065"></script><script src="boot.js?v=5182561cacdef065"></script>
+</body></html>
